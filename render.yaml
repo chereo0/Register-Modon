@@ -1,0 +1,31 @@
+# Render blueprint for the backend (Express + MongoDB Atlas). The website (frontend/) goes to Vercel: see DEPLOY.md.
+services:
+  - type: web
+    name: modon-api
+    runtime: node
+    rootDir: Backend
+    plan: free
+    # devDependencies are needed to compile TypeScript and to run the index setup
+    buildCommand: npm install --include=dev && npm run build
+    # creates the database indexes (safe to repeat), then starts the API
+    startCommand: npm run db:setup && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # proxies in front of the API: Vercel, then Render
+      - key: TRUST_PROXY
+        value: "2"
+      # the values below are entered in the Render dashboard, never committed
+      - key: MONGODB_URI
+        sync: false
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

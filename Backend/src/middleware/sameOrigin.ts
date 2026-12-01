@@ -9,7 +9,10 @@ export const sameOrigin: RequestHandler = (req, res, next) => {
   if (origin) {
     const forwarded = req.headers["x-forwarded-host"];
     const host = (Array.isArray(forwarded) ? forwarded[0] : forwarded) ?? req.headers.host;
-    if (!URL.canParse(origin) || new URL(origin).host !== host) {
+    // also this site's own public address: when the website sits on another host (Vercel in front of Render),
+    // the forwarded host may not be passed on
+    const site = process.env.PUBLIC_SITE_URL?.replace(/\/+$/, "");
+    if (!URL.canParse(origin) || (new URL(origin).host !== host && origin !== site)) {
       res.status(403).json({ error: "طلب غير مسموح" });
       return;
     }

@@ -11,8 +11,9 @@ Order matters: the website needs the backend's address, and the backend needs th
    |---|---|
    | `MONGODB_URI` | the same Atlas connection string as in `Backend/.env` |
    | `PUBLIC_SITE_URL` | the Vercel address, e.g. `https://register-modon.vercel.app` (set after step 2, then redeploy) |
-   | `SMTP_USER` | the Gmail address that sends the emails |
-   | `SMTP_PASS` | its Gmail app password |
+   | `SMTP_USER` | your Brevo SMTP login (Brevo > SMTP & API) |
+   | `SMTP_PASS` | your Brevo SMTP key |
+   | `MAIL_FROM` | the sender verified in Brevo, e.g. `"Modon Award" <you@example.com>` |
 
 3. Atlas > **Network Access**: Render's addresses change, so allow `0.0.0.0/0` (the database password still protects it) or use Render's outbound IPs.
 4. When it is live, open `https://<your-service>.onrender.com/api/health`: it must answer `{"status":"ok","database":"connected"}`.
@@ -39,6 +40,7 @@ The staff account already exists in Atlas (it is the same database). To create a
 
 ## Good to know
 
+- Render's free plan blocks Gmail's mail ports (25, 465, 587), so `render.yaml` sends mail through Brevo (`smtp-relay.brevo.com`, port 2525). Gmail SMTP only works on a paid Render plan.
 - Render's free plan sleeps after ~15 minutes without traffic; the first request then takes up to a minute. A paid plan stays awake.
 - Atlas and Render should be in nearby regions: every database call crosses that distance.
 - `main` deploys automatically on both services when you push.

@@ -1,0 +1,122 @@
+/* Full-screen experience (Experience.tsx). The page itself never scrolls. */
+html:has(.xp), html:has(.xp) body { overflow: hidden; height: 100%; background: #040d24; }
+.xp { position: fixed; inset: 0; overflow: hidden; color: #fff; background: #040d24; isolation: isolate; }
+
+/* pictures */
+.xp-stage { position: absolute; inset: -18px; z-index: -3; will-change: transform; }
+.xp-bg { position: absolute; inset: 0; }
+.xp picture { display: block; width: 100%; height: 100%; }
+.xp picture img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.xp-bg img { animation: xp-drift 16s ease-in-out 0.2s infinite alternate; }
+@keyframes xp-drift { to { transform: scale(1.09); } }
+.xp.is-paused .xp-bg img { animation-play-state: paused; }
+.xp-shade {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 13, 36, 0.55) 0%, transparent 22%, transparent 48%, rgba(4, 13, 36, 0.9) 100%),
+    linear-gradient(270deg, rgba(4, 13, 36, 0.5), transparent 40%);
+}
+
+/* top bar */
+.xp-top { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 3vw, 40px); }
+.xp-brand { background: none; border: 0; padding: 0; cursor: pointer; }
+.xp-brand img { width: clamp(130px, 16vw, 210px); height: auto; }
+.xp-pills { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(4, 13, 36, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); }
+.xp-pills > * { display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.xp-pills > *:first-child, .xp-pills > *:hover { background: #fff; color: #0b2340; }
+
+/* scene list */
+.xp-index { position: absolute; z-index: 5; inset-inline-start: clamp(14px, 3vw, 40px); inset-block-start: 34%; display: grid; gap: 2px; }
+.xp-index button { display: flex; align-items: center; gap: 8px; min-height: 30px; background: none; border: 0; padding: 0; color: rgba(255, 255, 255, 0.65); font: inherit; font-size: 0.85rem; cursor: pointer; text-shadow: 0 1px 8px #040d24; }
+.xp-index i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.35; transition: transform 0.3s, opacity 0.3s; }
+.xp-index button:hover { color: #fff; }
+.xp-index button[aria-current] { color: #fff; font-weight: 700; }
+.xp-index button[aria-current] i { opacity: 1; transform: scale(1.5); background: #96d9e8; }
+
+/* scene content */
+.xp-scene { position: absolute; inset: 0; pointer-events: none; perspective: 900px; }
+.xp-scene > * { pointer-events: auto; }
+.xp-heading { position: absolute; inset-inline-start: clamp(16px, 3vw, 44px); inset-block-end: clamp(18px, 4vh, 44px); max-width: min(56vw, 760px); pointer-events: none; }
+.xp-lead { margin: 0; font-size: clamp(1rem, 1.7vw, 1.5rem); font-weight: 600; color: #96d9e8; text-shadow: 0 2px 14px #040d24; }
+.xp-title { margin: 0; font-size: clamp(3rem, 10vw, 9rem); line-height: 1.12; font-weight: 800; color: #fff; text-shadow: 0 8px 40px rgba(4, 13, 36, 0.8); }
+
+.xp-facts { position: absolute; inset-inline-end: clamp(16px, 3vw, 40px); inset-block-end: 90px; width: min(360px, 34vw); margin: 0; }
+.xp-facts > div { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 9px 0; border-block-start: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.82rem; text-shadow: 0 1px 8px #040d24; }
+.xp-facts dt { font-weight: 700; }
+.xp-facts dd { margin: 0; color: #dbe6f7; }
+
+/* portal to the next scene */
+.xp-next { position: absolute; inset-inline: 0; inset-block-start: 24%; margin-inline: auto; width: clamp(170px, 20vw, 280px); display: grid; gap: 12px; }
+.xp-next p { display: flex; justify-content: space-between; gap: 10px; margin: 0; font-size: 0.85rem; text-shadow: 0 1px 10px #040d24; }
+.xp-next p span { opacity: 0.75; }
+.xp-portal { position: relative; display: block; aspect-ratio: 1 / 1.05; overflow: hidden; padding: 0; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 56px; background: #0b2340; box-shadow: 0 30px 60px rgba(0, 4, 16, 0.55), inset 0 0 30px rgba(255, 255, 255, 0.12); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s; }
+.xp-portal img { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.xp-portal:hover { transform: scale(1.06); box-shadow: 0 36px 70px rgba(0, 4, 16, 0.65), 0 0 40px rgba(124, 196, 255, 0.45); }
+.xp-portal:hover img { transform: scale(1.15); }
+.xp-enter { position: absolute; inset: auto 0 14px; margin-inline: auto; width: max-content; padding: 5px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: #0b2340; font-size: 0.8rem; font-weight: 700; }
+.xp-flight { position: fixed; z-index: 4; overflow: hidden; }
+
+/* controls */
+.xp-controls { position: absolute; z-index: 5; inset-inline-end: clamp(16px, 3vw, 40px); inset-block-end: clamp(16px, 3vh, 32px); display: flex; gap: 8px; }
+.xp-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(4, 13, 36, 0.55); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); }
+.xp-controls .xp-pause { padding: 0 18px; background: #fff; color: #0b2340; }
+.xp-controls button:disabled { opacity: 0.35; cursor: default; }
+
+/* registration scene */
+.xp-scene--register::before { content: ""; position: absolute; inset: 0; background: rgba(4, 13, 36, 0.55); }
+.xp-scene--register .xp-heading { max-width: 34vw; inset-block-end: auto; inset-block-start: 30%; inset-inline-start: 170px; }
+.xp-scene--register .xp-title { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.xp-register { position: absolute; inset-inline-end: clamp(16px, 4vw, 60px); inset-block: 92px 80px; width: min(640px, 52vw); display: flex; flex-direction: column; justify-content: center; }
+.xp-choices { display: grid; gap: 14px; }
+.xp-choice { display: grid; gap: 4px; padding: 22px 24px; text-align: start; border-radius: 22px; border: 1px solid rgba(124, 196, 255, 0.4); background: rgba(8, 24, 56, 0.72); color: #fff; font: inherit; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.3s, border-color 0.3s, background 0.3s; }
+.xp-choice:hover { transform: translateX(-8px); border-color: #96d9e8; background: rgba(21, 90, 125, 0.65); }
+.xp-choice strong { font-size: 1.2rem; }
+.xp-choice span { color: #c7cde9; font-size: 0.9rem; }
+.xp-form { scrollbar-width: thin; scrollbar-color: rgba(150, 217, 232, 0.5) transparent; min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px; border-radius: 26px; background: rgba(7, 20, 48, 0.82); border: 1px solid rgba(124, 196, 255, 0.3); backdrop-filter: blur(14px); }
+.xp-form-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 4px; }
+.xp-form-head h3 { margin: 0; font-size: 1.1rem; color: #fff; }
+.xp-link { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; color: #96d9e8; font: inherit; font-weight: 700; cursor: pointer; }
+.xp-frame { display: block; width: 100%; height: 640px; border: 0; color-scheme: light; }
+
+/* client's links, compact inside the last scene */
+.xp-links { display: grid; gap: 12px; align-content: start; }
+.xp-links .cl-head { display: none; }
+.xp-links .link-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.xp-links .link-card { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px 8px; border-radius: 20px; }
+.xp-links .link-ico, .xp-links .link-eyebrow, .xp-links .link-intro { display: none; }
+.xp-links .link-card h2 { font-size: 1.1rem; }
+.xp-links .link-url { padding: 7px 12px; }
+.xp-links .link-start, .xp-links .link-copy { min-height: 44px; height: 44px; }
+.xp-links .link-copy { width: 44px; }
+.xp-links .link-status { min-height: 1.2em; }
+
+/* loading screen */
+.xp-loader { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden; background: #040d24; }
+.xp-loader-art { position: absolute; inset: 0; opacity: 0.75; }
+.xp-loader-logo { position: relative; width: min(300px, 62vw) !important; height: auto; filter: drop-shadow(0 6px 30px #040d24); }
+.xp-percent { position: absolute; inset-block-end: 28px; margin: 0; font-size: 2.4rem; font-weight: 300; font-variant-numeric: tabular-nums; direction: ltr; }
+.xp-percent small { font-size: 0.9rem; margin-inline-start: 2px; }
+
+/* phones and narrow windows */
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .xp-top { padding: 12px 14px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .xp-pills > * { min-height: 34px; padding: 0 12px; font-size: 0.8rem; }
+  .xp-index { inset-inline: 0; inset-block-start: auto; inset-block-end: 70px; display: flex; justify-content: center; gap: 14px; }
+  .xp-index span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .xp-index button { min-width: 24px; justify-content: center; }
+  .xp-next { inset-block-start: 128px; width: min(150px, 22vh); }
+  .xp-next p { flex-direction: column; align-items: center; gap: 0; }
+  .xp-heading { max-width: none; inset-inline: 16px; inset-block-end: 108px; text-align: center; }
+  .xp-title { font-size: clamp(2.6rem, 15vw, 5rem); }
+  .xp-facts { inset-inline: 20px; width: auto; inset-block-end: 250px; }
+  .xp-facts > div { grid-template-columns: 90px 1fr; padding: 5px 0; font-size: 0.74rem; }
+  .xp-facts > div:nth-child(n + 4) { display: none; }
+  .xp-controls { inset-inline: 0; justify-content: center; inset-block-end: 16px; }
+  .xp-scene--register .xp-heading { display: none; }
+  .xp-register { inset-inline: 10px; width: auto; inset-block: 124px 112px; }
+}
+/* short screens: keep the portal and the facts out of each other's way */
+@media (max-height: 640px) {
+  .xp-next { inset-block-start: 16%; width: 150px; }
+  .xp-facts { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-bg img { animation: none; } }

@@ -1,0 +1,21 @@
+/* Stage artwork (StageArt.tsx): deep midnight blue, beams, neon frame. */
+.stage-back { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.stage-beam { mix-blend-mode: screen; transform-box: fill-box; transform-origin: 50% 0; }
+
+.stage-frame { position: absolute; inset-block: 13% 15%; inset-inline: max(6%, 56px); width: calc(100% - 2 * max(6%, 56px)); height: 72%; max-width: none; overflow: visible; pointer-events: none; }
+.stage-frame path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.stage-frame-glow { stroke: #2f7dff; stroke-width: 12px; opacity: 0.28; filter: blur(6px); }
+.stage-frame-edge { stroke: #7cc4ff; stroke-width: 2px; }
+.stage-frame-inner { stroke: #3d7fd6; stroke-width: 1px; opacity: 0.55; }
+.stage-frame-run { stroke: #fff; stroke-width: 2.5px; stroke-linecap: round; stroke-dasharray: 7 93; filter: drop-shadow(0 0 6px #9fdcff); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-beam { animation: stage-sway 9s ease-in-out infinite alternate; }
+  .stage-frame-run { animation: stage-run 7s linear infinite; }
+}
+@keyframes stage-sway { from { transform: rotate(-2.2deg); opacity: 0.75; } to { transform: rotate(2.2deg); opacity: 1; } }
+@keyframes stage-run { to { stroke-dashoffset: -100; } }
+
+@media (max-width: 640px) {
+  .stage-frame { inset-inline: 44px 12px; width: calc(100% - 56px); }
+}
